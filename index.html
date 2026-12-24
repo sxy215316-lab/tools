@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#07080d">
 <title>ZY TOOLS · 在线工具箱</title>
-<meta name="description" content="图片压缩、二维码生成、文本工具、随机决定。纯浏览器本地处理，不上传文件。">
+<meta name="description" content="图片压缩、二维码、文本工具、随机决定、简历生成、配色渐变、开发者工具。纯浏览器本地处理，不上传文件。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -23,7 +23,7 @@
 <main class="wrap">
   <section class="hero">
     <h1>在线<span class="grad">工具箱</span></h1>
-    <p>图片压缩、二维码、文本处理、随机决定。<br>全在浏览器本地跑，文件不上传。</p>
+    <p>图片压缩、二维码、文本处理、随机决定、简历、配色、开发工具。<br>全在浏览器本地跑，文件不上传。</p>
   </section>
 
   <nav class="tabs" role="tablist" aria-label="工具">
@@ -31,6 +31,9 @@
     <button class="tab" data-tab="qr" type="button" role="tab" aria-selected="false">二维码</button>
     <button class="tab" data-tab="text" type="button" role="tab" aria-selected="false">文本工具</button>
     <button class="tab" data-tab="pick" type="button" role="tab" aria-selected="false">随机决定</button>
+    <button class="tab" data-tab="resume" type="button" role="tab" aria-selected="false">简历</button>
+    <button class="tab" data-tab="color" type="button" role="tab" aria-selected="false">配色</button>
+    <button class="tab" data-tab="dev" type="button" role="tab" aria-selected="false">开发</button>
   </nav>
 
   <!-- 图片压缩 -->
@@ -72,8 +75,29 @@
   <section class="panel" id="panel-qr">
     <div class="card">
       <h2>二维码生成</h2>
-      <p class="hint">输入网址或文字，生成可以下载的二维码。</p>
+      <p class="hint">文本、网址，或者一张 Wi-Fi 二维码。</p>
+      <div class="row" style="margin-top:0">
+        <label class="field">类型
+          <select id="qrMode">
+            <option value="text">文本 / 网址</option>
+            <option value="wifi">Wi-Fi</option>
+          </select>
+        </label>
+      </div>
       <textarea id="qrText" maxlength="800" placeholder="https://example.com 或任意文字"></textarea>
+      <div id="qrWifiFields" hidden>
+        <div class="row">
+          <label class="fld">网络名 SSID<input id="wifiSsid" type="text" autocomplete="off" placeholder="My-WiFi"></label>
+          <label class="fld">密码<input id="wifiPass" type="text" autocomplete="off" placeholder="至少 8 位"></label>
+          <label class="fld">加密方式
+            <select id="wifiEnc">
+              <option value="WPA">WPA / WPA2</option>
+              <option value="WEP">WEP</option>
+              <option value="nopass">无密码</option>
+            </select>
+          </label>
+        </div>
+      </div>
       <div class="row">
         <label class="field">尺寸
           <select id="qrSize">
@@ -125,6 +149,82 @@
         <button class="btn ghost" id="pickClear" type="button">清空</button>
       </div>
       <div class="pick-result" id="pickResult">—</div>
+    </div>
+  </section>
+
+  <!-- 简历生成 -->
+  <section class="panel" id="panel-resume">
+    <div class="card">
+      <h2>简历生成</h2>
+      <p class="hint">填好信息，下面实时预览，一键打印或存为 PDF。</p>
+      <div class="resume-layout">
+        <div class="resume-form">
+          <label class="fld">姓名<input id="rsName" type="text" placeholder="张小明"></label>
+          <label class="fld">职位 / 方向<input id="rsRole" type="text" placeholder="独立创作者 · 设计 / 影像"></label>
+          <label class="fld">联系方式<input id="rsContact" type="text" placeholder="email · phone · 城市"></label>
+          <label class="fld">个人简介<textarea id="rsAbout" rows="3" placeholder="一句话介绍自己"></textarea></label>
+          <label class="fld">经历（每行：公司｜职位｜时间｜描述）<textarea id="rsExp" rows="3" placeholder="极光工作室｜视觉设计｜2023 - 至今｜负责品牌视觉与海报设计"></textarea></label>
+          <label class="fld">教育（每行：学校｜专业｜时间）<textarea id="rsEdu" rows="2" placeholder="某某大学｜视觉传达｜2019 - 2023"></textarea></label>
+          <label class="fld">技能（用逗号分隔）<input id="rsSkills" type="text" placeholder="品牌设计, 海报, 摄影, 剪辑"></label>
+          <div class="row">
+            <button class="btn" id="rsPrint" type="button">打印 / 存为 PDF</button>
+            <button class="btn ghost" id="rsDemo" type="button">填入示例</button>
+          </div>
+        </div>
+        <div class="resume-preview">
+          <div class="resume" id="resumePreview"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 配色 -->
+  <section class="panel" id="panel-color">
+    <div class="card">
+      <h2>配色 / 渐变</h2>
+      <p class="hint">选两个颜色，生成 CSS 渐变和色值，直接复制。</p>
+      <div class="color-row">
+        <label class="fld">主色<input type="color" id="colA" value="#7c5cff"></label>
+        <label class="fld">副色<input type="color" id="colB" value="#22d3ee"></label>
+        <label class="fld">角度 <span class="angle-wrap"><input type="range" id="colAngle" min="0" max="360" value="135"><b id="colAngleVal">135°</b></span></label>
+      </div>
+      <div class="grad-preview" id="gradPreview"></div>
+      <div class="grad-code" id="gradCode">linear-gradient(135deg, #7c5cff, #22d3ee)</div>
+      <div class="row">
+        <button class="btn" id="colCopy" type="button">复制 CSS</button>
+        <button class="btn ghost" id="colRandom" type="button">随机配色</button>
+        <button class="btn ghost" id="colReset" type="button">重置</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 开发者工具 -->
+  <section class="panel" id="panel-dev">
+    <div class="card">
+      <h2>开发者工具</h2>
+      <p class="hint">JSON 格式化、Base64、URL 编解码、时间戳转换。</p>
+      <div class="row" style="margin-top:0">
+        <label class="field">功能
+          <select id="devMode">
+            <option value="json-fmt">JSON 格式化</option>
+            <option value="json-min">JSON 压缩</option>
+            <option value="b64enc">Base64 编码</option>
+            <option value="b64dec">Base64 解码</option>
+            <option value="urlenc">URL 编码</option>
+            <option value="urldec">URL 解码</option>
+            <option value="ts">时间戳 → 时间</option>
+          </select>
+        </label>
+        <button class="btn" id="devRun" type="button">执行</button>
+      </div>
+      <div class="dev-grid">
+        <textarea id="devInput" placeholder="输入内容..."></textarea>
+        <textarea id="devOutput" placeholder="结果会出现在这里" readonly></textarea>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="devCopy" type="button">复制结果</button>
+        <button class="btn ghost" id="devClear" type="button">清空</button>
+      </div>
     </div>
   </section>
 </main>
