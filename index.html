@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07080d">
+<title>ZY TOOLS · 在线工具箱</title>
+<meta name="description" content="图片压缩、二维码生成、文本工具、随机决定。纯浏览器本地处理，不上传文件。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="orb orb-a" aria-hidden="true"></div>
+<div class="orb orb-b" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand"><span class="dot"></span>ZY TOOLS</div>
+    <div class="badge">LOCAL · PRIVATE</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>在线<span class="grad">工具箱</span></h1>
+    <p>图片压缩、二维码、文本处理、随机决定。<br>全在浏览器本地跑，文件不上传。</p>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="工具">
+    <button class="tab active" data-tab="image" type="button" role="tab" aria-selected="true">图片压缩</button>
+    <button class="tab" data-tab="qr" type="button" role="tab" aria-selected="false">二维码</button>
+    <button class="tab" data-tab="text" type="button" role="tab" aria-selected="false">文本工具</button>
+    <button class="tab" data-tab="pick" type="button" role="tab" aria-selected="false">随机决定</button>
+  </nav>
+
+  <!-- 图片压缩 -->
+  <section class="panel active" id="panel-image">
+    <div class="card">
+      <h2>图片压缩</h2>
+      <p class="hint">选一张图片，本地压缩后下载。图片不会离开你的手机。</p>
+      <label class="drop" id="dropZone">
+        <input type="file" id="imgFile" accept="image/*">
+        <strong>点击选择图片</strong>
+        <span>或把图片拖到这里</span>
+      </label>
+      <div class="row">
+        <label class="field">质量
+          <input type="range" id="imgQuality" min="0.3" max="0.95" step="0.05" value="0.8">
+          <b id="imgQualityVal">80%</b>
+        </label>
+        <label class="field">最大边
+          <select id="imgMax">
+            <option value="0">不限制</option>
+            <option value="1920">1920 px</option>
+            <option value="1280">1280 px</option>
+            <option value="800">800 px</option>
+          </select>
+        </label>
+        <button class="btn" id="imgRun" type="button" disabled>压缩</button>
+      </div>
+      <div class="img-result" id="imgResult" hidden>
+        <img id="imgPreview" alt="压缩结果">
+        <div class="img-meta">
+          <span id="imgSizes"></span>
+          <a class="btn ghost" id="imgDownload" download>下载图片</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 二维码 -->
+  <section class="panel" id="panel-qr">
+    <div class="card">
+      <h2>二维码生成</h2>
+      <p class="hint">输入网址或文字，生成可以下载的二维码。</p>
+      <textarea id="qrText" maxlength="800" placeholder="https://example.com 或任意文字"></textarea>
+      <div class="row">
+        <label class="field">尺寸
+          <select id="qrSize">
+            <option value="8">小</option>
+            <option value="12" selected>中</option>
+            <option value="16">大</option>
+          </select>
+        </label>
+        <button class="btn" id="qrRun" type="button">生成二维码</button>
+        <a class="btn ghost" id="qrDownload" download="zy-qrcode.png" hidden>下载 PNG</a>
+      </div>
+      <div class="qr-result" id="qrResult" hidden>
+        <img id="qrImg" alt="二维码">
+      </div>
+    </div>
+  </section>
+
+  <!-- 文本工具 -->
+  <section class="panel" id="panel-text">
+    <div class="card">
+      <h2>文本工具</h2>
+      <p class="hint">字数统计、大小写、去空行、去重、反转，一键处理。</p>
+      <textarea id="textInput" placeholder="把文本粘贴到这里"></textarea>
+      <div class="stats">
+        <div class="stat"><b id="textChars">0</b><span>字符</span></div>
+        <div class="stat"><b id="textNoSpace">0</b><span>不含空格</span></div>
+        <div class="stat"><b id="textLines">0</b><span>行</span></div>
+      </div>
+      <div class="row">
+        <button class="btn ghost" data-op="upper" type="button">转大写</button>
+        <button class="btn ghost" data-op="lower" type="button">转小写</button>
+        <button class="btn ghost" data-op="trim" type="button">去空行</button>
+        <button class="btn ghost" data-op="dedupe" type="button">去重</button>
+        <button class="btn ghost" data-op="reverse" type="button">反转</button>
+        <button class="btn" id="textCopy" type="button">复制</button>
+        <button class="btn ghost" id="textClear" type="button">清空</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 随机决定 -->
+  <section class="panel" id="panel-pick">
+    <div class="card">
+      <h2>随机决定</h2>
+      <p class="hint">纠结的时候，让随机来决定。每行一个选项。</p>
+      <textarea id="pickInput" placeholder="火锅&#10;烧烤&#10;日料&#10;在家做饭"></textarea>
+      <div class="row">
+        <button class="btn" id="pickRun" type="button">抽一个</button>
+        <button class="btn ghost" id="pickClear" type="button">清空</button>
+      </div>
+      <div class="pick-result" id="pickResult">—</div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>ZY TOOLS</span>
+  <span>纯本地处理 · 不上传任何文件</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="qrcode.js"></script>
+<script src="qrcode_UTF8.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
